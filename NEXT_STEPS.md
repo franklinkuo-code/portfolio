@@ -2,6 +2,7 @@
 
 Live on GitHub Pages: https://franklinkuo-code.github.io/portfolio/ (every push to main updates it).
 
-- [ ] CAD buttons are live, but both models were still private on 2026-12-22, so visitors cannot open them. Turn on link sharing for both, then test the links signed out
+- [x] CAD buttons are live and both models are public (2026-12-22)
+- [ ] Open both CAD buttons in a private window to confirm they load signed out (a bot check blocks automated testing)
 - [ ] Add real photos and video of the table and turret, next to the CAD buttons
 - [ ] Mark turret parts as working when they are built
