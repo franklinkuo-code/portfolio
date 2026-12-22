@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Model, box, cyl } from './kit.js';
 
 const S = 0.05, HALF = 48, HEIGHT = 40, PLY = .75, RT = 1.5, RH = 3.5, LEG = 3.5, GAP = .0625;
-const ZF = HEIGHT - PLY - RH, PX = RT + GAP + LEG / 2, PZ = HEIGHT - PLY - LEG / 2, PIN = ZF - .1, BX = 9, BL = 9;
+const ZF = HEIGHT - PLY - RH, PX = RT + GAP + LEG / 2, PZ = HEIGHT - PLY - LEG / 2, PIN = ZF, BX = 9, BL = 9;
 
 export function build() {
   const m = new Model();
@@ -50,7 +50,7 @@ export function build() {
       arms.push({ bars, len });
     }
     m.add('cross', box(RT, RH, 2 * (zl - LEG / 2)), pv, [0, 20 - PZ, 0], [-6, -8, 0]);
-    for (const z of [-12, 0, 12]) m.add('hinge', box(1.1, .12, 3), inner, [-.62, ZF - .06, z], [0, -9, 0]);
+    for (const z of [-12, 0, 12]) m.add('hinge', box(1.1, .12, 3), inner, [-.62, ZF + .06, z], [0, -9, 0]);
     return h;
   }
   half(0); const right = half(1);
@@ -84,11 +84,12 @@ export function build() {
     info: {
       title: 'Folding game table', meta: 'SolidWorks and woodworking, summer 2026',
       lead: 'A full-size 4 ft × 8 ft game table that folds in half to store in a garage. I checked the fold in SolidWorks before cutting any wood.',
+      cad: 'https://claude.ai/artifact/78indqKjLragW1vxJPiqSP',
       specs: [['Playing surface', '4 × 8 ft'], ['Height', '40 in'], ['Weight', '120 lb'], ['Folded thickness', '8.5 in']],
       sections: [
         ['The problem', 'The folded table had to fit a 9 in garage gap, yet still stand solidly when open. It folds to 8.5 in.'],
         ['What I worked out', ['Legs fold into the frame pocket, so they add no thickness.', 'Leg tops are rounded to clear the plywood as they turn, with flat bearing surfaces kept for stability.', 'Jointed arms lock each leg upright.']],
-        ['About this model', 'Rebuilt from the finished table’s dimensions. The arms, bolts and hinge details are estimated.'],
+        ['About this model', 'Rebuilt from the finished table’s dimensions. The arms, bolts and hinge details are estimated, with the hinges set flush into the frame.'],
       ],
     },
   });

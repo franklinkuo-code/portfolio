@@ -83,3 +83,6 @@ input::placeholder{color:#7d9db0}
   .controls{padding:12px 16px}
 }
 @media (max-width:480px){header{padding:12px 16px;align-items:flex-start}.links{gap:12px;font-size:14px}header p{font-size:13px}}
+.cad{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid var(--holo);border-radius:4px;background:#0f2a3f;font-weight:500;text-decoration:none}
+.cad:hover{background:var(--holo);color:#04121d}
+.info .by{color:var(--dim);font-size:13px;margin-top:6px}
