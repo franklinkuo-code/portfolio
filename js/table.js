@@ -84,9 +84,9 @@ export function build() {
     info: {
       title: 'Folding game table', meta: 'SolidWorks and woodworking, summer 2026',
       lead: 'A full-size 4 ft × 8 ft game table that folds in half to store in a garage. I checked the fold in SolidWorks before cutting any wood.',
-      specs: [['Playing surface', '4 × 8 ft'], ['Height', '40 in'], ['Weight', '120 lb'], ['Folded thickness', '7 in']],
+      specs: [['Playing surface', '4 × 8 ft'], ['Height', '40 in'], ['Weight', '120 lb'], ['Folded thickness', '8.5 in']],
       sections: [
-        ['The problem', 'The folded table had to fit a 7.5 in garage gap, yet still stand solidly when open.'],
+        ['The problem', 'A full 4 × 8 ft table takes up a lot of floor. It had to fold small enough to store, yet still stand solidly when open.'],
         ['What I worked out', ['Legs fold into the frame pocket, so they add no thickness.', 'Leg tops are rounded to clear the plywood as they turn, with flat bearing surfaces kept for stability.', 'Jointed arms lock each leg upright.']],
         ['About this model', 'Rebuilt from the finished table’s dimensions. The arms, bolts and hinge details are estimated.'],
       ],
