@@ -5,6 +5,7 @@ import { build as table } from './table.js';
 import { build as turret } from './turret.js';
 import { build as rail } from './rail.js';
 
+const CAD_SHARED = false; // set true once link sharing is on for both CAD models, or visitors get dead links
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,7 +77,7 @@ function info() {
     out.push(d);
   }
   out.push(el('h2', i.title), el('p', i.meta, 'meta'), el('p', i.lead));
-  if (i.cad) {
+  if (CAD_SHARED && i.cad) {
     const a = el('a', 'Open the full CAD model', 'cad'); a.href = i.cad; a.target = '_blank'; a.rel = 'noopener';
     out.push(a, el('p', 'Modeled with Claude 3D Builds. Opens in a new tab.', 'by'));
   }
