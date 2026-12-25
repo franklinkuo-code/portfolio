@@ -3,64 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Franklin Kuo | Mechanical engineering projects</title>
-<meta name="description" content="Three mechanical engineering projects by Franklin Kuo, as interactive 3D models you can rotate, take apart and run.">
+<title>Franklin Kuo | Mechanical engineering portfolio</title>
+<meta name="description" content="Mechanical engineering projects by Franklin Kuo, UC Berkeley: a rail alignment tool, a solar car occupant cell, a laser turret and a folding table.">
+<meta property="og:title" content="Franklin Kuo | Mechanical engineering portfolio">
+<meta property="og:description" content="A rail alignment tool, a solar car occupant cell, a laser turret and a folding table.">
+<script>if (/^#(turret|table|rail)$/.test(location.hash)) location.replace('3d/' + location.hash); // links from before the 3D page moved</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2359d8ff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2359d8ff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Franklin Kuo</h1>
-    <p>Mechanical engineering, UC Berkeley</p>
-  </div>
-  <nav class="links" aria-label="Contact">
-    <a href="mailto:f1kuo2020@gmail.com">Email</a>
-    <a href="https://linkedin.com/in/franklinkuo">LinkedIn</a>
-    <a href="https://github.com/franklinkuo-code">GitHub</a>
-  </nav>
+<header class="wrap top">
+  <a class="name" href="./">Franklin Kuo</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="3d/">3D models</a></nav>
 </header>
 
 <main>
-  <aside class="left">
-    <div id="tabs" class="tabs" role="group" aria-label="Projects"></div>
-    <h2 class="small">Parts</h2>
-    <ul id="parts" class="parts"></ul>
-  </aside>
+<section class="wrap hero">
+  <div class="copy">
+    <h1>Franklin<br>Kuo</h1>
+    <p class="lead">Mechanical engineering student at UC Berkeley. I design parts and tools, then check that they do what I say they do.</p>
+    <div class="acts"><a class="btn main" href="3d/">Explore in 3D</a><a class="btn" href="#projects">See the projects</a></div>
+  </div>
+  <figure>
+    <svg id="hero-track" role="img" aria-label="Railway track being fitted to a line of survey points, seen from above"></svg>
+    <figcaption class="quiet">Your browser just fitted this track to made-up survey points. <a href="rail/">See how the full tool works</a>.</figcaption>
+  </figure>
+</section>
 
-  <section class="stage" aria-label="Interactive 3D model">
-    <canvas id="view" aria-label="3D model. Drag to rotate, scroll to zoom, click a part to inspect it."></canvas>
-    <svg class="leader" aria-hidden="true"><line id="leader"/></svg>
-    <div id="tag" class="tag" hidden></div>
-    <dl id="readout" class="readout"></dl>
-    <p id="note" class="note"></p>
-    <div class="controls">
-      <div class="row">
-        <label for="motion" id="motionLabel">Motion</label>
-        <input id="motion" type="range" min="0" max="1" step="0.001" value="0">
-        <button id="play" type="button">Run</button>
-      </div>
-      <div class="row">
-        <label for="explode">Take apart</label>
-        <input id="explode" type="range" min="0" max="1" step="0.001" value="0">
-        <button id="spin" type="button" aria-pressed="true">Rotate</button>
-      </div>
-      <form id="cmd" class="row">
-        <label for="say">Command</label>
-        <input id="say" type="text" autocomplete="off" placeholder="Try: show turret, take apart, run">
-        <button type="submit">Send</button>
-      </form>
-      <p id="reply" class="reply" role="status"></p>
-    </div>
-  </section>
+<div class="wrap" id="projects">
+<section class="project" aria-labelledby="h-rail">
+  <div class="side">
+    <h2 id="h-rail">Rail alignment tool</h2>
+    <p class="quiet">Python, 2026. Engineering internship at a civil engineering firm.</p>
+    <p class="lead">Turns raw survey points into finished track geometry, then grades its own work before anyone can use it.</p>
+    <div class="acts"><a class="btn main" href="rail/">Read the case study</a><a class="btn" href="3d/#rail">Open in 3D</a></div>
+  </div>
+  <div class="body">
+    <div><h3>The problem</h3><p>Surveyors measure thousands of points along a track. Someone then has to turn them into straight lines, curves and spirals that design software can use. By hand, that takes two to four weeks.</p></div>
+    <div><h3>What it does</h3><p>It separates the tracks, fits the geometry, and writes a file for Civil 3D with an Excel report for an engineer to review. A run that misses the pass mark has its file renamed, so nobody imports it by accident.</p></div>
+    <div><h3>How well it works</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Field survey</th><th>Points within 0.20 ft</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>8.2 miles</td><td>99.25%</td><td class="p">Pass</td></tr>
+          <tr><td>8.1 miles</td><td>98.99%</td><td class="f">Fail, one piece too short</td></tr>
+          <tr><td>9.6 miles</td><td>97.22%</td><td class="f">Fail</td></tr>
+          <tr><td>17.9 miles</td><td>94.54%</td><td class="f">Fail</td></tr>
+        </tbody></table></div>
+      <p class="quiet" style="margin-top:12px">The pass mark is 98%, plus checks on gaps and short pieces. I show the failures because catching them is the tool’s job. <a href="rail/#results">All seven test tracks</a></p></div>
+    <div><h3>My part</h3><p>I designed, directed and tested the whole tool, with advice from other engineers and using AI to help write the code.</p></div>
+  </div>
+</section>
 
-  <article id="info" class="info"></article>
+<section class="project" aria-labelledby="h-cell">
+  <div class="side">
+    <h2 id="h-cell">Solar car occupant cell</h2>
+    <p class="quiet">SolidWorks, January to June 2026. Chassis engineer at CalSol, UC Berkeley’s solar car team.</p>
+    <p class="lead">The occupant cell is the carbon fiber shell the driver sits in. I found out why its drawings were coming out wrong.</p>
+  </div>
+  <div class="body">
+    <figure>
+      <div class="viewer" id="cell"><canvas aria-label="3D model of the occupant cell. Drag to rotate."></canvas><p class="quiet" id="cell-status">Loading the 3D model</p></div>
+      <figcaption class="quiet">Drag to rotate. This is an older revision, about 0.9 m wide and 1.7 m long.</figcaption>
+    </figure>
+    <div><h3>The problem</h3><p>I was asked to fix the CAD, because the drawings made from it were off.</p></div>
+    <div><h3>What I found</h3><p>I worked through the model and traced it to the two walls closest to the driver, on the left and right. They were misaligned and not straight, so every drawing made from them was wrong too.</p></div>
+    <div><h3>Result</h3><p>I corrected the CAD before any carbon fiber was made. Finding it later could have meant scrapping real parts.</p></div>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="h-turret">
+  <div class="side">
+    <h2 id="h-turret">Laser turret</h2>
+    <p class="quiet">Python, OpenCV, Raspberry Pi 5. In progress since fall 2026.</p>
+    <p class="lead">A camera turret that will follow a small moving target and hold a low-power laser dot on it.</p>
+    <div class="acts"><a class="btn main" href="3d/#turret">Open in 3D</a><a class="btn" href="https://github.com/franklinkuo-code/mosquito-turret">See the code</a></div>
+  </div>
+  <div class="body">
+    <a class="shot" href="3d/#turret"><img src="assets/turret.jpg" width="1200" height="720" loading="lazy" alt="3D model of the laser turret; the parts not built yet are orange"></a>
+    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
+    <div><h3>What went wrong first</h3><p>Comparing each frame with the last one only caught moving edges, so the box jittered. Comparing with a running average of the background captured the whole object.</p></div>
+    <div><h3>Next</h3><p>Object detection, then the motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="h-table">
+  <div class="side">
+    <h2 id="h-table">Folding game table</h2>
+    <p class="quiet">SolidWorks and woodworking, summer 2026.</p>
+    <p class="lead">A 4 by 8 ft table that folds in half to fit a 9 in gap in a garage.</p>
+    <div class="acts"><a class="btn main" href="3d/#table">Fold it in 3D</a></div>
+  </div>
+  <div class="body">
+    <a class="shot" href="3d/#table"><img src="assets/table.jpg" width="1200" height="720" loading="lazy" alt="3D model of the folding table, standing open"></a>
+    <div><h3>What I worked out</h3><p>The legs fold into the frame, so they add no thickness: the table folds to 8.5 in. The leg tops are rounded to clear the plywood as they turn, with flat faces kept so the table stands firmly.</p></div>
+    <div><h3>How I checked it</h3><p>I tested the fold in SolidWorks before cutting any wood. The model here was rebuilt from the finished table, and its smaller hardware is estimated.</p></div>
+  </div>
+</section>
+</div>
+
+<section class="wrap" id="about"><div class="about">
+  <h2>About</h2>
+  <div>
+    <p>I study mechanical engineering at UC Berkeley and work as an engineering intern at a civil engineering firm. In spring 2027 I join the avionics team at Space Enterprise at Berkeley, a student rocketry group.</p>
+    <p>I like problems where you can measure whether the answer is right. I set the pass mark first, test against it, and write down what still doesn’t work.</p>
+    <dl class="facts">
+      <dt>Design</dt><dd>SolidWorks, AutoCAD, Civil 3D</dd>
+      <dt>Software</dt><dd>Python, Java, MATLAB, OpenCV, Git</dd>
+      <dt>Hardware</dt><dd>Raspberry Pi, Linux</dd>
+      <dt>Languages</dt><dd>English, Mandarin Chinese</dd>
+    </dl>
+  </div>
+</div></section>
 </main>
-<noscript>This page needs JavaScript for the 3D models. Email f1kuo2020@gmail.com for a PDF.</noscript>
-<script type="module" src="js/main.js"></script>
+
+<footer class="wrap" id="contact">
+  <h2>Contact</h2>
+  <div class="acts"><a class="btn main" href="mailto:f1kuo2020@gmail.com">f1kuo2020@gmail.com</a><a class="btn" href="https://linkedin.com/in/franklinkuo">LinkedIn</a><a class="btn" href="https://github.com/franklinkuo-code">GitHub</a></div>
+</footer>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>

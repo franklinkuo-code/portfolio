@@ -1,0 +1,114 @@
+/* Home page and case study. The 3D page has its own style.css with the same colours and fonts. */
+:root{
+  --bg:#050b14; --panel:#0a1624; --line:#1d3a52; --text:#dcecf5; --dim:#9ab7c8; --holo:#59d8ff; --pass:#7fe3b4; --fail:#ff8f7a;
+  --head:"Chakra Petch",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif;
+  --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+a{color:var(--holo);text-underline-offset:3px}
+a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--holo);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-block:20px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+.top .name{font:600 18px var(--head);color:var(--text);text-decoration:none}
+.btn{display:inline-block;font:500 16px/1.2 var(--head);padding:13px 20px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.btn:hover,.btn[aria-pressed=true]{border-color:var(--holo);color:var(--holo)}
+.btn.main{background:var(--holo);border-color:var(--holo);color:#04121d}
+.btn.main:hover{background:var(--text);border-color:var(--text)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.quiet{color:var(--dim);font-size:15px}
+
+/* hero: the text sits in the open corner above the track */
+.hero{position:relative;padding-bottom:24px}
+.hero h1{font-size:clamp(46px,7vw,92px);letter-spacing:-.02em;line-height:1}
+.hero .lead{max-width:33ch;font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:20px}
+.hero .copy{position:relative;z-index:1;padding-top:clamp(20px,4vw,52px)}
+.hero svg{display:block;width:100%;margin-top:-250px}
+.hero figcaption{max-width:52ch;margin-top:8px}
+.ties,.rails,.railgap,.bend{fill:none}
+.ties{stroke:#28506c;stroke-width:15;stroke-dasharray:2.6 6.4}
+.rails{stroke:#6f9bb5;stroke-width:9.5}
+.railgap{stroke:#0b1d2c;stroke-width:7}
+.bend{stroke:var(--holo);stroke-width:1.6}
+.dots circle{fill:var(--text)}
+.dots .miss{fill:var(--fail)}
+
+/* projects: the title stays put while the details scroll */
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.side{position:sticky;top:40px;align-self:start}
+.side .quiet{margin-top:10px}
+.side .lead{margin-top:18px;max-width:42ch}
+.body{display:grid;gap:36px;max-width:680px}
+.body h3{margin-bottom:8px}
+.body p+p{margin-top:12px}
+.body ul,.body ol{padding-left:20px}
+.body li+li{margin-top:6px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin-top:24px;font-size:16px}
+.facts dt{color:var(--dim)}
+.shot{display:block;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
+.shot:hover{border-color:var(--holo)}
+.shot img{display:block;width:100%;height:auto}
+.viewer{position:relative;height:min(68vh,560px);background:radial-gradient(ellipse at center,#0c2236,var(--bg) 72%);border:1px solid var(--line);border-radius:3px}
+.viewer canvas{width:100%;height:100%;display:block;cursor:grab}
+.viewer canvas:active{cursor:grabbing}
+.viewer p{position:absolute;inset:auto 16px 12px}
+figcaption{margin-top:10px}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--dim)}
+.p{color:var(--pass)}.f{color:var(--fail)}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-block:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.about>div{max-width:680px}
+.about p+p{margin-top:14px}
+footer{padding-bottom:56px}
+footer::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:44px}
+strong{font-weight:500}
+footer .acts{margin-top:20px}
+
+/* case study */
+.case{padding-block:clamp(28px,5vw,64px) 24px}
+.case h1{font-size:clamp(36px,5.2vw,64px);max-width:17ch;letter-spacing:-.01em}
+.case .lead{max-width:60ch;font-size:20px;margin-top:20px}
+.case .quiet{margin-top:14px;max-width:70ch}
+.demo{border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:clamp(16px,2.6vw,32px);margin-block:24px 0}
+.demo .acts{margin-top:18px}
+.demo svg{display:block;width:100%}
+.demo #track{margin-top:-210px}
+.demo .railgap{stroke:var(--panel)}
+.demo label{display:block;margin-top:16px}
+.demo input{width:100%;height:28px;accent-color:var(--holo)}
+.band{fill:#12324a}.zero{stroke:#3d6884}.bar{stroke:var(--holo);stroke-width:4}.bar.miss{stroke:var(--fail)}
+.score{position:relative;z-index:1;width:min(400px,42%)} /* sits in the open corner above the track */
+.read{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.read dt{color:var(--dim);font-size:15px}
+.read dd{font:600 24px var(--head);font-variant-numeric:tabular-nums}
+.verdict{margin-top:18px;min-height:2.8em;font:600 20px/1.4 var(--head);color:var(--dim)}
+.verdict.pass{color:var(--pass)}.verdict.fail{color:var(--fail)}
+.part{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(32px,5vw,80px);padding-block:clamp(44px,5vw,68px);border-top:1px solid var(--line)}
+.part:first-of-type{margin-top:clamp(44px,5vw,68px)}
+.part h2{font-size:clamp(24px,2.6vw,32px)}
+.part>div{display:grid;gap:18px;max-width:740px}
+.part ol,.part ul{padding-left:22px}
+.part li+li{margin-top:10px}
+
+@media (max-width:900px){
+  .project,.about,.part{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .hero svg{margin-top:12px}
+  .viewer{height:440px}
+  .score{width:auto}
+  .demo #track{margin-top:12px}
+  .top{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

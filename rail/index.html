@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rail alignment tool, a case study | Franklin Kuo</title>
+<meta name="description" content="How a tool turns survey points into railway track geometry, and how it decides whether its own answer is good enough. With a live demo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2359d8ff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2359d8ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="../">Franklin Kuo</a>
+  <nav aria-label="Main"><a href="../#projects">All projects</a><a href="../3d/#rail">3D version</a><a href="../#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+<section class="case">
+  <h1>A track fitting tool that fails its own bad work</h1>
+  <p class="lead">It turns thousands of survey points into the lines, curves and spirals of a railway, then measures the finished file and refuses to approve it if it isn’t good enough.</p>
+  <p class="quiet">Python, 2026, during an internship at a civil engineering firm. I designed, directed and tested the whole tool, with advice from other engineers and using AI to help write the code.</p>
+</section>
+
+<section aria-labelledby="h-demo">
+  <h2 id="h-demo">Try it</h2>
+  <p class="quiet" style="margin-top:8px;max-width:70ch">A simplified version of the fitting and grading, running in your browser on made-up points.</p>
+  <div class="demo">
+    <div class="acts" style="margin-top:0" role="group" aria-label="Survey data"><button class="btn" type="button" data-set="clean">Fit a clean survey</button><button class="btn" type="button" data-set="bad">Fit a survey with bad points</button></div>
+    <div class="score">
+    <dl class="read"><div><dt>Curve radius</dt><dd id="radius"></dd></div><div><dt>Spiral length</dt><dd id="spiral"></dd></div><div><dt>Within 0.20 ft</dt><dd id="within"></dd></div><div><dt>Worst miss</dt><dd id="worst"></dd></div></dl>
+    <p id="verdict" class="verdict" role="status"></p>
+    </div>
+    <svg id="track" role="img" aria-label="Fitted track and survey points from above"></svg>
+    <p class="quiet">How far each point sits from the track. The shaded band is 0.20 ft either side.</p>
+    <svg id="chart" role="img" aria-label="Error at each survey point"></svg>
+    <label for="step" class="quiet">Step through the fits, first guess to final</label>
+    <input id="step" type="range" min="0" value="0">
+  </div>
+</section>
+
+<section class="part"><h2>The problem</h2><div>
+  <p>Track is built from three shapes: straight lines, circular curves, and spirals that ease a train from one into the other. A survey gives you none of these, only points with small errors in them.</p>
+  <p>Working backwards from points to shapes by hand takes two to four weeks, and there is no simple way to prove the result is right.</p>
+</div></section>
+
+<section class="part"><h2>How it works</h2><div>
+  <ol>
+    <li><strong>Sort.</strong> Separate the points into tracks and put each track in order.</li>
+    <li><strong>Fit.</strong> Try the simplest shape first: a line, then a curve, then a spiral. Move to a more complex shape only when the simpler one misses by too much.</li>
+    <li><strong>Join.</strong> Adjust neighboring shapes so they meet at the same place, heading the same way. Where that isn’t possible, flag it.</li>
+    <li><strong>Report.</strong> Write an Excel workbook with the verdict, a curve table, every point’s error and a drawing.</li>
+    <li><strong>Export and grade.</strong> Write a LandXML file for Civil 3D, read it back, and measure it against the original points.</li>
+  </ol>
+</div></section>
+
+<section class="part"><h2>What counts as a pass</h2><div>
+  <p>For field surveys, these are the main checks:</p>
+  <ul>
+    <li>At least 98% of points are within 0.20 ft of the track, and every miss is flagged.</li>
+    <li>No gap between shapes is wider than 1 ft.</li>
+    <li>No shape is shorter than 5 ft.</li>
+    <li>The exported file reads back correctly.</li>
+  </ul>
+  <p>Miss any of them and the file is renamed NOT-APPROVED. If the misses are few and fixable, it can go out as a draft with a list of the spots an engineer must repair.</p>
+</div></section>
+
+<section class="part" id="results"><h2>Results</h2><div>
+  <p>I tested it on seven tracks, 99 miles in total. Four passed.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Data</th><th>Length</th><th>Accuracy</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Field survey</td><td>8.2 mi</td><td>99.25% within 0.20 ft</td><td class="p">Pass</td></tr>
+      <tr><td>Field survey</td><td>8.1 mi</td><td>98.99% within 0.20 ft</td><td class="f">Fail: one 2.2 ft piece</td></tr>
+      <tr><td>Field survey</td><td>9.6 mi</td><td>97.22% within 0.20 ft</td><td class="f">Fail: accuracy and a 2.4 ft gap</td></tr>
+      <tr><td>Field survey</td><td>17.9 mi</td><td>94.54% within 0.20 ft</td><td class="f">Fail: accuracy and gaps</td></tr>
+      <tr><td>Design points</td><td>8.8 mi</td><td>100% within 0.05 ft</td><td class="p">Pass</td></tr>
+      <tr><td>Design points</td><td>44.0 mi</td><td>99.52% within 0.05 ft</td><td class="p">Pass</td></tr>
+      <tr><td>63 sparse points</td><td>2.7 mi</td><td>Typical miss 0.38 ft</td><td class="p">Pass, on looser limits</td></tr>
+    </tbody></table></div>
+  <p class="quiet">Design points come from an existing drawing, so they have almost no measurement error. That makes them easier to fit, and they are held to a tighter limit. Location names are left out.</p>
+</div></section>
+
+<section class="part"><h2>The pass that wasn’t</h2><div>
+  <p>Early versions printed “pass” on files with gaps of up to 15 ft between shapes. The tool was grading the fit in memory. Later steps changed the geometry, and nothing measured the file that was actually delivered.</p>
+  <p>The fix was to grade the exported file itself: read it back, measure every point again, and base the verdict only on that. Some files that used to pass now fail, which is correct.</p>
+</div></section>
+
+<section class="part"><h2>The faster version I turned down</h2><div>
+  <p>A second fitting method ran 45 to 135 times faster on sparse data. I set the rules for a comparison before running it: same input files, same scoring, every point counted.</p>
+  <p>It lost on accuracy. On the longest track it got 89% of points within the limit, against 98% for the original at that stage. Speed doesn’t help if an engineer has to redo the track, so the slower one stayed as the main method.</p>
+</div></section>
+
+<section class="part"><h2>What still doesn’t work</h2><div>
+  <ul>
+    <li>The 17.9 mile track is still short of the pass mark.</li>
+    <li>Long tracks can take hours, because the fitting runs on one processor core.</li>
+    <li>Two of its own rules can conflict: one keeps a very short piece to avoid a gap, and another rejects it for being short. That needs an engineer’s decision.</li>
+  </ul>
+</div></section>
+
+<section class="part"><h2>Five smaller tools</h2><div>
+  <p>The same internship produced five tools that replaced repetitive spreadsheet work:</p>
+  <ul>
+    <li><strong>Incident sorter.</strong> Files incident reports into one workbook. A separate check confirmed all 11,389 rows.</li>
+    <li><strong>Observation sorter.</strong> Sends each field observation to the right sheet out of 43.</li>
+    <li><strong>Chart maker.</strong> Adds hourly charts to 43 workbooks without breaking the charts already there. I found a bug that could close a user’s other open workbooks, fixed it, and added six tests so it stays fixed.</li>
+    <li><strong>Volume converter.</strong> Does the same traffic count arithmetic in every workbook.</li>
+    <li><strong>File tracker.</strong> Keeps one list of the files a team is using.</li>
+  </ul>
+</div></section>
+</main>
+<footer class="wrap"><div class="acts" style="margin-top:0"><a class="btn main" href="../3d/#rail">See it in 3D</a><a class="btn" href="../#projects">Back to all projects</a></div></footer>
+<script type="module" src="../js/case.js"></script>
+</body>
+</html>

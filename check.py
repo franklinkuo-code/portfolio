@@ -1,5 +1,5 @@
 """Browser checks, using the installed Edge. Each part is independent, so run them side by side:
-uv run --no-project --with playwright python check.py turret   (or table, rail, page)
+uv run --no-project --with playwright python check.py turret   (or table, rail, page, home, case)
 """
 import atexit, pathlib, socket, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -25,17 +25,38 @@ with sync_playwright() as p:
     pending = set()
     pg.on("request", lambda r: pending.add(r.url))
     pg.on("requestfinished", lambda r: pending.discard(r.url))
-    pg.on("requestfailed", lambda r: errors.append(f"failed {r.url} {r.failure}"))
+    # Old links redirect, which cancels whatever the home page had started loading
+    pg.on("requestfailed", lambda r: None if "ERR_ABORTED" in str(r.failure) and part in ("turret", "table", "rail") else errors.append(f"failed {r.url} {r.failure}"))
     try:
-        pg.goto(f"http://127.0.0.1:{port}/#{'turret' if part == 'page' else part}", wait_until="domcontentloaded")
-        pg.wait_for_function("window.__app")
+        pg.goto(f"http://127.0.0.1:{port}/{ {'page': '3d/#turret', 'home': '', 'case': 'rail/'}.get(part, '#' + part) }", wait_until="domcontentloaded")
+        if part not in ("home", "case"): pg.wait_for_function("window.__app")  # "/#rail" also tests the redirect from old links
     except Exception:
         sys.exit("page did not start: " + "\n".join(errors) + f"\nstill loading: {pending}")
     state = lambda: pg.evaluate("__app.state()")
     def setv(i, v): pg.eval_on_selector(i, "(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}", v)
     def shot(n, **k): pg.wait_for_timeout(1500); pg.screenshot(path=str(SHOTS / f"{n}.png"), **k)
     pg.wait_for_timeout(2500)
-    if part == "page":
+    if part in ("home", "case"):
+        if part == "home":
+            shot("home"); pg.locator("#cell").scroll_into_view_if_needed(); pg.wait_for_selector("#cell[data-ready]"); pg.wait_for_timeout(1500)
+        else:
+            assert pg.inner_text("#verdict").startswith("Pass"), pg.inner_text("#verdict")
+            pg.click("[data-set=bad]"); pg.wait_for_timeout(4000); pg.screenshot(path=str(SHOTS / "case-bad.png"), full_page=True, clip={"x": 0, "y": 420, "width": 1440, "height": 1150})
+            assert pg.inner_text("#verdict").startswith("Fail"), pg.inner_text("#verdict")
+            print("bad data:", pg.inner_text(".read").replace("\n", " "))
+            pg.click("[data-set=clean]"); pg.wait_for_timeout(4000)
+            print("clean data:", pg.inner_text(".read").replace("\n", " "))
+        for w, name in ((1440, ""), (390, "-phone")):
+            pg.set_viewport_size({"width": w, "height": 860}); pg.evaluate("scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(900)
+            pg.evaluate("scrollTo(0, 0)"); shot(part + name + "-full", full_page=True)
+            assert pg.evaluate("document.documentElement.scrollWidth") <= w, f"sideways scroll at {w}"
+        base = f"http://127.0.0.1:{port}"
+        for u in set(pg.eval_on_selector_all("a[href], img[src]", "a => a.map(x => x.href || x.src)")):
+            if not u.startswith(base): continue
+            assert pg.request.get(u).ok, f"broken link {u}"
+            if "#" in u and "/3d/" not in u:
+                q = b.new_page(); q.goto(u); assert q.locator("#" + u.split("#")[1]).count(), f"missing section {u}"; q.close()
+    elif part == "page":
         for t, key, want in (("show table", "id", "table"), ("show legs", "picked", "leg"), ("run", "playing", True),
                              ("stop", "playing", False), ("show turret", "id", "turret"), ("show rail", "id", "rail")):
             pg.fill("#say", t); pg.press("#say", "Enter"); assert state()[key] == want, (t, state())

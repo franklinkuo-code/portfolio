@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D models | Franklin Kuo</title>
+<meta name="description" content="Three mechanical engineering projects by Franklin Kuo, as interactive 3D models you can rotate, take apart and run.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2359d8ff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2359d8ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <div>
+    <h1><a class="home" href="../">Franklin Kuo</a></h1>
+    <p>Mechanical engineering, UC Berkeley</p>
+  </div>
+  <nav class="links" aria-label="Site">
+    <a href="../">Portfolio</a>
+    <a href="mailto:f1kuo2020@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/franklinkuo">LinkedIn</a>
+    <a href="https://github.com/franklinkuo-code">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <aside class="left">
+    <div id="tabs" class="tabs" role="group" aria-label="Projects"></div>
+    <h2 class="small">Parts</h2>
+    <ul id="parts" class="parts"></ul>
+  </aside>
+
+  <section class="stage" aria-label="Interactive 3D model">
+    <canvas id="view" aria-label="3D model. Drag to rotate, scroll to zoom, click a part to inspect it."></canvas>
+    <svg class="leader" aria-hidden="true"><line id="leader"/></svg>
+    <div id="tag" class="tag" hidden></div>
+    <dl id="readout" class="readout"></dl>
+    <p id="note" class="note"></p>
+    <div class="controls">
+      <div class="row">
+        <label for="motion" id="motionLabel">Motion</label>
+        <input id="motion" type="range" min="0" max="1" step="0.001" value="0">
+        <button id="play" type="button">Run</button>
+      </div>
+      <div class="row">
+        <label for="explode">Take apart</label>
+        <input id="explode" type="range" min="0" max="1" step="0.001" value="0">
+        <button id="spin" type="button" aria-pressed="true">Rotate</button>
+      </div>
+      <form id="cmd" class="row">
+        <label for="say">Command</label>
+        <input id="say" type="text" autocomplete="off" placeholder="Try: show turret, take apart, run">
+        <button type="submit">Send</button>
+      </form>
+      <p id="reply" class="reply" role="status"></p>
+    </div>
+  </section>
+
+  <article id="info" class="info"></article>
+</main>
+<noscript>This page needs JavaScript for the 3D models. <a href="../">Read about the projects instead</a>.</noscript>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>
