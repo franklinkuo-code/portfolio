@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Franklin Kuo | Mechanical engineering portfolio</title>
-<meta name="description" content="Mechanical engineering projects by Franklin Kuo, UC Berkeley: a rail alignment tool, a solar car occupant cell, a laser turret and a folding table.">
+<meta name="description" content="Mechanical engineering projects by Franklin Kuo, UC Berkeley: a laser turret, a solar car occupant cell, a folding table and a rail alignment tool.">
 <meta property="og:title" content="Franklin Kuo | Mechanical engineering portfolio">
-<meta property="og:description" content="A rail alignment tool, a solar car occupant cell, a laser turret and a folding table.">
+<meta property="og:description" content="A laser turret, a solar car occupant cell, a folding table and a rail alignment tool.">
 <script>if (/^#(turret|table|rail)$/.test(location.hash)) location.replace('3d/' + location.hash); // links from before the 3D page moved</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%2359d8ff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2359d8ff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,8 @@
   <div class="copy">
     <h1>Franklin<br>Kuo</h1>
     <p class="lead">Mechanical engineering student at UC Berkeley. I design parts and tools, then check that they do what I say they do.</p>
-    <div class="acts"><a class="btn main" href="3d/">Explore in 3D</a><a class="btn" href="#projects">See the projects</a></div>
+    <p class="seek">Seeking a summer 2027 internship in mechanical design or test.</p>
+    <div class="acts"><a class="btn main" href="3d/">Explore in 3D</a><a class="btn" href="#projects">See the projects</a><a class="btn" href="assets/Franklin_Kuo_Resume.pdf">Resume (PDF)</a></div>
   </div>
   <figure>
     <svg id="hero-track" role="img" aria-label="Railway track being fitted to a line of survey points, seen from above"></svg>
@@ -35,6 +36,52 @@
 </section>
 
 <div class="wrap" id="projects">
+<section class="project" aria-labelledby="h-turret">
+  <div class="side">
+    <h2 id="h-turret">Laser turret</h2>
+    <p class="quiet">Python, OpenCV, Raspberry Pi 5. In progress since fall 2026.</p>
+    <p class="lead">A camera turret that will follow a small moving target and hold a low-power laser dot on it.</p>
+    <div class="acts"><a class="btn main" href="3d/#turret">Open in 3D</a><a class="btn" href="https://github.com/franklinkuo-code/mosquito-turret">See the code</a></div>
+  </div>
+  <div class="body">
+    <a class="shot" href="3d/#turret"><img src="assets/turret.jpg" width="1200" height="720" loading="lazy" alt="3D model of the laser turret; the parts not built yet are orange"></a>
+    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
+    <div><h3>What went wrong first</h3><p>Comparing each frame with the last one only caught moving edges, so the box jittered. Comparing with a running average of the background captured the whole object.</p></div>
+    <div><h3>Next</h3><p>Object detection, then the motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="h-cell">
+  <div class="side">
+    <h2 id="h-cell">Solar car occupant cell</h2>
+    <p class="quiet">SolidWorks, January to June 2026. Chassis engineer at CalSol, UC Berkeley’s solar car team.</p>
+    <p class="lead">The occupant cell is the carbon fiber shell the driver sits in. I found out why its drawings were coming out wrong.</p>
+  </div>
+  <div class="body">
+    <figure>
+      <div class="viewer" id="cell"><canvas aria-label="3D model of the occupant cell. Drag to rotate."></canvas><p class="quiet" id="cell-status">Loading the 3D model</p></div>
+      <figcaption class="quiet">Drag to rotate. This is an older revision, about 0.9 m wide and 1.7 m long.</figcaption>
+    </figure>
+    <div><h3>The problem</h3><p>I was asked to fix the CAD, because the drawings made from it were off.</p></div>
+    <div><h3>What I found</h3><p>I worked through the model and traced it to the two walls closest to the driver, on the left and right. They were misaligned and not straight, so every drawing made from them was wrong too.</p></div>
+    <div><h3>Result</h3><p>I corrected the CAD before any carbon fiber was made. Finding it later could have meant scrapping real parts.</p></div>
+  </div>
+</section>
+
+<section class="project" aria-labelledby="h-table">
+  <div class="side">
+    <h2 id="h-table">Folding game table</h2>
+    <p class="quiet">SolidWorks and woodworking, summer 2026.</p>
+    <p class="lead">A 4 by 8 ft table I designed and built. It folds in half to fit a 9 in gap in a garage.</p>
+    <div class="acts"><a class="btn main" href="3d/#table">Fold it in 3D</a></div>
+  </div>
+  <div class="body">
+    <a class="shot" href="3d/#table"><img src="assets/table.jpg" width="1200" height="720" loading="lazy" alt="3D model of the folding table, standing open"></a>
+    <div><h3>What I worked out</h3><p>The legs fold into the frame, so they add no thickness: the table folds to 8.5 in. The leg tops are rounded to clear the plywood as they turn, with flat faces kept so the table stands firmly.</p></div>
+    <div><h3>How I checked it</h3><p>I tested the fold in SolidWorks before cutting any wood. The model here was rebuilt from the finished table, and its smaller hardware is estimated.</p></div>
+  </div>
+</section>
+
 <section class="project" aria-labelledby="h-rail">
   <div class="side">
     <h2 id="h-rail">Rail alignment tool</h2>
@@ -58,52 +105,6 @@
     <div><h3>My part</h3><p>I designed, directed and tested the whole tool, with advice from other engineers and using AI to help write the code.</p></div>
   </div>
 </section>
-
-<section class="project" aria-labelledby="h-cell">
-  <div class="side">
-    <h2 id="h-cell">Solar car occupant cell</h2>
-    <p class="quiet">SolidWorks, January to June 2026. Chassis engineer at CalSol, UC Berkeley’s solar car team.</p>
-    <p class="lead">The occupant cell is the carbon fiber shell the driver sits in. I found out why its drawings were coming out wrong.</p>
-  </div>
-  <div class="body">
-    <figure>
-      <div class="viewer" id="cell"><canvas aria-label="3D model of the occupant cell. Drag to rotate."></canvas><p class="quiet" id="cell-status">Loading the 3D model</p></div>
-      <figcaption class="quiet">Drag to rotate. This is an older revision, about 0.9 m wide and 1.7 m long.</figcaption>
-    </figure>
-    <div><h3>The problem</h3><p>I was asked to fix the CAD, because the drawings made from it were off.</p></div>
-    <div><h3>What I found</h3><p>I worked through the model and traced it to the two walls closest to the driver, on the left and right. They were misaligned and not straight, so every drawing made from them was wrong too.</p></div>
-    <div><h3>Result</h3><p>I corrected the CAD before any carbon fiber was made. Finding it later could have meant scrapping real parts.</p></div>
-  </div>
-</section>
-
-<section class="project" aria-labelledby="h-turret">
-  <div class="side">
-    <h2 id="h-turret">Laser turret</h2>
-    <p class="quiet">Python, OpenCV, Raspberry Pi 5. In progress since fall 2026.</p>
-    <p class="lead">A camera turret that will follow a small moving target and hold a low-power laser dot on it.</p>
-    <div class="acts"><a class="btn main" href="3d/#turret">Open in 3D</a><a class="btn" href="https://github.com/franklinkuo-code/mosquito-turret">See the code</a></div>
-  </div>
-  <div class="body">
-    <a class="shot" href="3d/#turret"><img src="assets/turret.jpg" width="1200" height="720" loading="lazy" alt="3D model of the laser turret; the parts not built yet are orange"></a>
-    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
-    <div><h3>What went wrong first</h3><p>Comparing each frame with the last one only caught moving edges, so the box jittered. Comparing with a running average of the background captured the whole object.</p></div>
-    <div><h3>Next</h3><p>Object detection, then the motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
-  </div>
-</section>
-
-<section class="project" aria-labelledby="h-table">
-  <div class="side">
-    <h2 id="h-table">Folding game table</h2>
-    <p class="quiet">SolidWorks and woodworking, summer 2026.</p>
-    <p class="lead">A 4 by 8 ft table that folds in half to fit a 9 in gap in a garage.</p>
-    <div class="acts"><a class="btn main" href="3d/#table">Fold it in 3D</a></div>
-  </div>
-  <div class="body">
-    <a class="shot" href="3d/#table"><img src="assets/table.jpg" width="1200" height="720" loading="lazy" alt="3D model of the folding table, standing open"></a>
-    <div><h3>What I worked out</h3><p>The legs fold into the frame, so they add no thickness: the table folds to 8.5 in. The leg tops are rounded to clear the plywood as they turn, with flat faces kept so the table stands firmly.</p></div>
-    <div><h3>How I checked it</h3><p>I tested the fold in SolidWorks before cutting any wood. The model here was rebuilt from the finished table, and its smaller hardware is estimated.</p></div>
-  </div>
-</section>
 </div>
 
 <section class="wrap" id="about"><div class="about">
@@ -123,7 +124,7 @@
 
 <footer class="wrap" id="contact">
   <h2>Contact</h2>
-  <div class="acts"><a class="btn main" href="mailto:f1kuo2020@gmail.com">f1kuo2020@gmail.com</a><a class="btn" href="https://linkedin.com/in/franklinkuo">LinkedIn</a><a class="btn" href="https://github.com/franklinkuo-code">GitHub</a></div>
+  <div class="acts"><a class="btn main" href="mailto:f1kuo2020@gmail.com">f1kuo2020@gmail.com</a><a class="btn" href="assets/Franklin_Kuo_Resume.pdf">Resume (PDF)</a><a class="btn" href="https://linkedin.com/in/franklinkuo">LinkedIn</a><a class="btn" href="https://github.com/franklinkuo-code">GitHub</a></div>
 </footer>
 <script type="module" src="js/home.js"></script>
 </body>
