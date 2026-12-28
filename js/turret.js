@@ -107,9 +107,9 @@ export function build() {
       cad: 'https://claude.ai/artifact/JctZCJVxPT7AgzdZDDhaf1',
       specs: [['Camera speed', '30 fps'], ['Was', '5 fps'], ['Resolution', '1280 × 720'], ['Laser', 'Class 2, <1 mW']],
       sections: [
-        ['Working now', ['Live motion tracking that boxes a moving object and outputs its (x, y).', 'A 6× frame rate gain. The camera’s raw format was limited by USB 2.0 bandwidth, so I switched it to compressed MJPG.']],
-        ['What I learned', 'Comparing single frames only caught moving edges, so the box jittered. A running-average background captured the whole object. It still merges a hand with the bottle it holds, which is why object detection comes next.'],
-        ['Next', ['YOLO object detection.', 'Pan-tilt servos and camera-to-angle calibration.', 'Closed-loop tracking with a hardware kill switch.']],
+        ['Working now', ['Live motion tracking that boxes a moving object and outputs its (x, y).', 'YOLO object detection that finds a phone, the stand-in target, at about 10 fps on the Pi.', 'A 6× frame rate gain. The camera’s raw format was limited by USB 2.0 bandwidth, so I switched it to compressed MJPG.']],
+        ['What I learned', 'Comparing single frames only caught moving edges, so the box jittered. A running-average background captured the whole object. It still merges a hand with the bottle it holds, which is why I added object detection.'],
+        ['Next', ['Pan-tilt servos and camera-to-angle calibration.', 'Closed-loop tracking with a hardware kill switch.']],
       ],
       link: ['See the code on GitHub', 'https://github.com/franklinkuo-code/mosquito-turret'],
     },

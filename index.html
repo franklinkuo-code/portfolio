@@ -44,10 +44,14 @@
     <div class="acts"><a class="btn main" href="3d/#turret">Open in 3D</a><a class="btn" href="https://github.com/franklinkuo-code/mosquito-turret">See the code</a></div>
   </div>
   <div class="body">
+    <figure>
+      <video class="clip" src="assets/turret-motion.mp4" poster="assets/turret-motion.jpg" width="1200" height="562" autoplay muted loop playsinline controls aria-label="Monitor showing the motion tracker boxing a moving water bottle, next to its black and white motion mask"></video>
+      <figcaption class="quiet">The motion tracker following a bottle. Left: live video with the box and aim point. Right: the pixels it sees as moving.</figcaption>
+    </figure>
     <a class="shot" href="3d/#turret"><img src="assets/turret.jpg" width="1200" height="720" loading="lazy" alt="3D model of the laser turret; the parts not built yet are orange"></a>
-    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
+    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. A separate object detector (YOLO) finds a phone, my stand-in target, at about 10 frames per second on the Pi. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
     <div><h3>What went wrong first</h3><p>Comparing each frame with the last one only caught moving edges, so the box jittered. Comparing with a running average of the background captured the whole object.</p></div>
-    <div><h3>Next</h3><p>Object detection, then the motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
+    <div><h3>Next</h3><p>The motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
   </div>
 </section>
 
@@ -76,8 +80,17 @@
     <div class="acts"><a class="btn main" href="3d/#table">Fold it in 3D</a></div>
   </div>
   <div class="body">
+    <figure>
+      <video class="clip" src="assets/table-fold.mp4" poster="assets/table-fold-poster.jpg" width="720" height="750" autoplay muted loop playsinline controls aria-label="The two hinged table frames folding flat in a garage"></video>
+      <figcaption class="quiet">Testing the hinges during the build, before the tops and legs went on.</figcaption>
+    </figure>
+    <figure>
+      <div class="pair"><img src="assets/table-standing.jpg" loading="lazy" alt="One end of the table standing on its legs, taped for painting"><img src="assets/table-stored.jpg" loading="lazy" alt="The folded table stored upright against a garage wall, partly covered with burlap"></div>
+      <figcaption class="quiet">Standing on its legs, and folded in its 9 in garage gap.</figcaption>
+    </figure>
     <a class="shot" href="3d/#table"><img src="assets/table.jpg" width="1200" height="720" loading="lazy" alt="3D model of the folding table, standing open"></a>
-    <div><h3>What I worked out</h3><p>The legs fold into the frame, so they add no thickness: the table folds to 8.5 in. The leg tops are rounded to clear the plywood as they turn, with flat faces kept so the table stands firmly.</p></div>
+    <div><h3>What I worked out</h3><p>The legs fold into the frame, so they add no thickness: the table folds to 8.5 in. The leg tops are rounded to clear the plywood as they turn, with flat faces kept so the table stands firmly. Each leg is two 2×4s glued together.</p></div>
+    <figure><img class="clip" src="assets/table-folded.jpg" width="1000" height="693" loading="lazy" alt="The table folded flat on the garage floor before painting"><figcaption class="quiet">Folded flat, before paint.</figcaption></figure>
     <div><h3>How I checked it</h3><p>I tested the fold in SolidWorks before cutting any wood. The model here was rebuilt from the finished table, and its smaller hardware is estimated.</p></div>
   </div>
 </section>

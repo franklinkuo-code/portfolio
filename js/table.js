@@ -9,7 +9,7 @@ export function build() {
   const m = new Model();
   m.part('top', 'Plywood top', 'Two 4 ft × 4 ft halves of 3/4 in plywood form the 4 ft × 8 ft playing surface.');
   m.part('frame', '2×4 frame', 'A 2×4 frame on edge stiffens each half and leaves a pocket for the folded legs.');
-  m.part('leg', '4×4 legs', 'Each leg turns on one bolt. The top is rounded so it can swing under the plywood without hitting it.');
+  m.part('leg', 'Legs', 'Each leg is two 2×4s glued together and turns on one bolt. The top is rounded so it can swing under the plywood without hitting it.');
   m.part('bolt', 'Pivot bolts', 'One bolt per leg passes through the side rail and acts as the hinge pin.');
   m.part('cross', 'Crosspieces', 'A 2×4 ties each pair of legs together about 20 in up, so both legs fold as one piece.');
   m.part('arm', 'Locking arms', 'Two-bar metal arms go straight to hold each leg open, like a card table. The arm sizes here are estimated.');
@@ -89,7 +89,7 @@ export function build() {
       sections: [
         ['The problem', 'The folded table had to fit a 9 in garage gap, yet still stand solidly when open. It folds to 8.5 in.'],
         ['What I worked out', ['Legs fold into the frame pocket, so they add no thickness.', 'Leg tops are rounded to clear the plywood as they turn, with flat bearing surfaces kept for stability.', 'Jointed arms lock each leg upright.']],
-        ['About this model', 'Rebuilt from the finished table’s dimensions. The arms, bolts and hinge details are estimated, with the hinges set flush into the frame.'],
+        ['About this model', 'Rebuilt from the finished table’s dimensions. The legs are drawn as solid square posts; the real ones are two 2×4s glued together. The arms, bolts and hinge details are estimated, with the hinges set flush into the frame.'],
       ],
     },
   });

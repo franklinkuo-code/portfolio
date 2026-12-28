@@ -51,7 +51,7 @@ with sync_playwright() as p:
             pg.evaluate("scrollTo(0, 0)"); shot(part + name + "-full", full_page=True)
             assert pg.evaluate("document.documentElement.scrollWidth") <= w, f"sideways scroll at {w}"
         base = f"http://127.0.0.1:{port}"
-        for u in set(pg.eval_on_selector_all("a[href], img[src]", "a => a.map(x => x.href || x.src)")):
+        for u in set(pg.eval_on_selector_all("a[href], img[src], video[src]", "a => a.map(x => x.href || x.src)")):
             if not u.startswith(base): continue
             assert pg.request.get(u).ok, f"broken link {u}"
             if "#" in u and "/3d/" not in u:
