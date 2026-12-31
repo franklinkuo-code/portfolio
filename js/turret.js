@@ -12,12 +12,12 @@ export function build() {
   m.part('pi', 'Raspberry Pi 5', 'Runs the vision code in Python and OpenCV on Linux. Working today.');
   m.part('cam', 'Webcam', 'Logitech Brio 100. Switching its format from YUYV to MJPG raised it from 5 to 30 fps at 720p.');
   m.part('track', 'Tracking view', 'The tracker finds what moved against a running-average background, then smooths the target’s (x, y).');
-  m.part('pan', 'Pan servo', 'An MG90S servo that will turn the head left and right.', true);
+  m.part('pan', 'Pan servo', 'An MG90S servo that will turn the head left and right. One has been tested on the bench, but not in the mount.', true);
   m.part('tilt', 'Tilt servo and bracket', 'A second MG90S that will tip the laser up and down.', true);
   m.part('laser', 'Aiming laser', 'Class 2, under 1 mW, in a hardwood pinch clamp so it can be swapped. It will only mark the target, and stays off at startup, when idle and after any crash.', true);
-  m.part('driver', 'Servo driver', 'A PCA9685 board that will send steady position signals to both servos.', true);
-  m.part('power', 'Servo power input', 'Where a separate 5 V, 3 A supply plugs in, so servo current never runs through the Pi.', true);
-  m.part('kill', 'Kill switch', 'A physical switch that will cut servo power no matter what the software is doing.', true);
+  m.part('driver', 'Servo driver', 'A PCA9685 board that sends steady position signals to the servos. It has driven one servo on the bench.');
+  m.part('power', 'Servo power input', 'Where a separate 5 V, 3 A supply plugs in, so servo current never runs through the Pi. Working on the bench.');
+  m.part('kill', 'Kill switch', 'A physical switch that cuts servo power no matter what the software is doing. Measured at 0 V when off.');
   m.part('bread', 'Breadboard', 'Will hold the small circuit that switches the laser.', true);
   m.part('post', 'Camera post', 'A braced plywood post. It holds the camera still and above the head, so the head never blocks the view.', true);
   m.part('base', 'Base board', 'A 12 × 10 in plywood board that will hold everything in one fixed position, so the camera-to-angle calibration stays valid.', true);
@@ -80,7 +80,7 @@ export function build() {
   const baseExplode = m.explode.bind(m);
   return Object.assign(m, {
     id: 'turret', camera: [8.8, 4.8, .5], focus: [0, 1, 1.15], motionLabel: 'Move target', seconds: 9,
-    note: 'Drawn from the CAD. Blue parts work today, amber parts are planned. Aiming is simulated, and the target is drawn closer than it will be.',
+    note: 'Drawn from the CAD. Blue parts work on the bench today, amber parts are planned. Aiming is simulated, and the target is drawn closer than it will be.',
     explode(e) { exploded = e; baseExplode(e); beam.visible = dot.visible = e < .02; },
     setMotion(t) {
       const w = t * Math.PI * 2;
@@ -103,13 +103,13 @@ export function build() {
     },
     info: {
       title: 'Target-tracking laser turret', meta: 'Python, OpenCV, Raspberry Pi 5. In progress since fall 2026',
-      lead: 'A camera turret that will find a small moving target and hold a low-power laser dot on it. The vision half works; the moving half is designed and gets built next.',
+      lead: 'A camera turret that will find a small moving target and hold a low-power laser dot on it. The vision half works, and one servo has turned on the bench. The mount that aims it gets built next.',
       cad: 'https://claude.ai/artifact/JctZCJVxPT7AgzdZDDhaf1',
       specs: [['Camera speed', '30 fps'], ['Was', '5 fps'], ['Resolution', '1280 × 720'], ['Laser', 'Class 2, <1 mW']],
       sections: [
-        ['Working now', ['Live motion tracking that boxes a moving object and outputs its (x, y).', 'YOLO object detection that finds a phone, the stand-in target, at about 10 fps on the Pi.', 'A 6× frame rate gain. The camera’s raw format was limited by USB 2.0 bandwidth, so I switched it to compressed MJPG.']],
+        ['Working now', ['Live motion tracking that boxes a moving object and outputs its (x, y).', 'YOLO object detection that finds a phone, the stand-in target, at about 10 fps on the Pi.', 'A 6× frame rate gain. The camera’s raw format was limited by USB 2.0 bandwidth, so I switched it to compressed MJPG.', 'One servo driven from Python through a PCA9685, on its own 5 V supply with a kill switch.']],
         ['What I learned', 'Comparing single frames only caught moving edges, so the box jittered. A running-average background captured the whole object. It still merges a hand with the bottle it holds, which is why I added object detection.'],
-        ['Next', ['Pan-tilt servos and camera-to-angle calibration.', 'Closed-loop tracking with a hardware kill switch.']],
+        ['Next', ['The two-servo pan-tilt mount and camera-to-angle calibration.', 'Closed-loop tracking.']],
       ],
       link: ['See the code on GitHub', 'https://github.com/franklinkuo-code/mosquito-turret'],
     },

@@ -1,4 +1,4 @@
-# Next steps (updated 2026-12-27)
+# Next steps (updated 2026-12-30)
 
 Live on GitHub Pages: https://franklinkuo-code.github.io/portfolio/ (every push to main updates it).
 
@@ -7,4 +7,5 @@ Live on GitHub Pages: https://franklinkuo-code.github.io/portfolio/ (every push 
 - [x] Table photos and fold clip, turret motion tracker clip added to the home page (2026-12-27)
 - [ ] Table shots still wanted: legs folding into the frame, leg pivot close-up, tape measure across the folded table
 - [ ] Record detect.py (YOLO) finding the phone. The current turret clip is motion.py
-- [ ] Mark turret parts as working when they are built
+- [x] First servo test clip (silent) and photos added; driver, power input and kill switch marked working in 3D (2026-12-30)
+- [ ] Mark the servos, mount and laser as working when they are built

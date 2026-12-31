@@ -49,9 +49,15 @@
       <figcaption class="quiet">The motion tracker following a bottle. Left: live video with the box and aim point. Right: the pixels it sees as moving.</figcaption>
     </figure>
     <a class="shot" href="3d/#turret"><img src="assets/turret.jpg" width="1200" height="720" loading="lazy" alt="3D model of the laser turret; the parts not built yet are orange"></a>
-    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. A separate object detector (YOLO) finds a phone, my stand-in target, at about 10 frames per second on the Pi. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p></div>
+    <div><h3>Working now</h3><p>It boxes a moving object on live video and reports its position. A separate object detector (YOLO) finds a phone, my stand-in target, at about 10 frames per second on the Pi. The camera first ran at 5 frames per second. I traced that to the limits of USB 2.0, switched to a compressed video format, and got 30.</p><p>One servo now turns under Python control, on its own 5 V supply with a hardware kill switch.</p></div>
+    <figure>
+      <div class="pair"><video src="assets/turret-servo.mp4" poster="assets/turret-servo.jpg" autoplay muted loop playsinline controls aria-label="A small servo turning its arm back and forth, wired to a blue servo driver board"></video><img src="assets/turret-bench.jpg" loading="lazy" alt="Raspberry Pi, servo driver board, servo, power adapter and kill switch wired together on a table"></div>
+      <figcaption class="quiet">First servo test, December 30. The Raspberry Pi commands the driver board, and the servo sweeps 20 degrees each way.</figcaption>
+    </figure>
     <div><h3>What went wrong first</h3><p>Comparing each frame with the last one only caught moving edges, so the box jittered. Comparing with a running average of the background captured the whole object.</p></div>
-    <div><h3>Next</h3><p>The motors that aim it. The design includes a hardware kill switch and a laser that stays off unless told otherwise.</p></div>
+    <div><h3>Finding a power fault</h3><p>My first servo test did nothing, even though the software reported no errors. I followed the 5 V supply with a multimeter and found 5.4 V at the driver board’s input but almost none at its servo pins. A second board did the same. I checked for shorts and reversed wires, fed power in at a different pin, and got a servo turning.</p></div>
+    <figure><img class="clip" src="assets/turret-driver.jpg" width="1100" height="846" loading="lazy" alt="Close-up of the servo driver board with its power, ground and signal wires"><figcaption class="quiet">The driver board after the fix. The extra brown wire at the end of the top row carries the 5 V. I have not found why the boards block it.</figcaption></figure>
+    <div><h3>Next</h3><p>The two-servo mount that aims it, then calibration. The laser will stay off unless told otherwise.</p></div>
   </div>
 </section>
 
